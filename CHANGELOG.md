@@ -1,5 +1,8 @@
 # Changelog
 
+## usage-meter 0.2.0 — 2026-12-20
+- `usage-meter` shows Codex's limits on a second row under Claude's: its 5-hour and weekly windows with bars, percent used, reset countdown and the weekly pace. The numbers come from the `rate_limits` Codex records in its own session files, read from the end of the newest file each minute. No Codex install, no row. Details in `plugins/usage-meter/CHANGELOG.md`.
+
 ## usage-meter 0.1.0 — 2026-11-25
 - New plugin `usage-meter`: a mod showing the 5-hour and weekly usage windows above the prompt, with a weekly pace tracker (points vs an even week, projection at reset, red when on track to hit the limit), all on one line. Its own changelog is in `plugins/usage-meter/CHANGELOG.md`.
 

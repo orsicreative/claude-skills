@@ -12,10 +12,17 @@ export type UsageSnapshot = {
   now: number
 }
 
+/** Codex's limits as its last session file recorded them, in the same shape as Claude's. */
+export type CodexUsageSnapshot = {
+  /** `null` when Codex is not installed, has not run, or has no reading: its row is not drawn. */
+  windows: UsageWindow[] | null
+}
+
 declare module 'claude-code' {
   interface PluginState {
     'usage-meter': {
       usage: Shaped<UsageSnapshot>
+      codexUsage: Shaped<CodexUsageSnapshot>
     }
   }
 }

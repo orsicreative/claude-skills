@@ -1,7 +1,7 @@
 {
   "name": "usage-meter",
-  "version": "0.1.0",
-  "description": "Shows your 5-hour and weekly usage limits above the prompt, with a pace tracker toward the weekly limit.",
+  "version": "0.2.0",
+  "description": "Shows your Claude and Codex 5-hour and weekly usage limits above the prompt, with a pace tracker toward each weekly limit.",
   "author": { "name": "Jeffrey Schierer" },
   "types": "./types/index.d.ts"
 }

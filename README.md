@@ -71,8 +71,8 @@ Reviews front-end UI against UX laws from [Laws of UX](https://lawsofux.com) by 
 ## Mods
 
 ### `usage-meter`
-A row above the prompt with your 5-hour and weekly usage windows (percent used, time to reset) and a weekly pace tracker: points ahead of or behind an even week, projected usage at reset, and a warning color when your current rate hits the limit before reset. All on one line, spread evenly across the row. Uses Claude Code's own palette and the ✻ mark, and pairs every color with a symbol or words. Shows nothing on accounts without usage limits. Details in [plugins/usage-meter/README.md](plugins/usage-meter/README.md).
+A row above the prompt with your 5-hour and weekly usage windows (percent used, time to reset) and a weekly pace tracker: points ahead of or behind an even week, projected usage at reset, and a warning color when your current rate hits the limit before reset. All on one line, spread evenly across the row. Uses Claude Code's own palette and the ✻ mark, and pairs every color with a symbol or words. Shows nothing on accounts without usage limits. When Codex is installed, a second row under it shows Codex's 5-hour and weekly limits the same way, read from Codex's own session files. Details in [plugins/usage-meter/README.md](plugins/usage-meter/README.md).
 
 ```
-✻ 5h ━━━──── 42% 1h 12m       7d ━━━━━─── 60% 3d 12h       pace ▲ +10 pts → 120%
+✻ claude 5h ━━━──── 42% 1h 12m       7d ━━━━━─── 60% 3d 12h       pace ▲ +10 pts → 120%
 ```

@@ -60,6 +60,16 @@ export function readWindows(windows: readonly UsageWindow[], now: number): Windo
     })
 }
 
+/**
+ * A window whose reset has passed has started over: it reads 0% with no countdown until a newer report arrives.
+ * Needed for a source that only reports while its tool runs, such as Codex.
+ */
+export function expireElapsedWindows(windows: readonly UsageWindow[], now: number): UsageWindow[] {
+  return windows.map(window =>
+    msUntil(window.resetsAt, now) === 0 ? { kind: window.kind, percentUsed: 0 } : window,
+  )
+}
+
 /** Pace of a window against an even spread across its length; null when its length or reset is unknown. */
 export function computePace(window: UsageWindow, now: number): Pace | null {
   const durationMs = WINDOW_DEFINITIONS[window.kind]?.durationMs

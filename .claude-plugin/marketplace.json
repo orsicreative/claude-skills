@@ -11,7 +11,7 @@
     {
       "name": "usage-meter",
       "source": "./plugins/usage-meter",
-      "description": "Shows your 5-hour and weekly usage limits above the prompt, with a pace tracker toward the weekly limit."
+      "description": "Shows your Claude and Codex 5-hour and weekly usage limits above the prompt, with a pace tracker toward each weekly limit."
     }
   ]
 }
