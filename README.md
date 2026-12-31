@@ -1,6 +1,6 @@
 # orsicreative-skills
 
-Claude Code plugin marketplace. Two plugins: `dev-workflow`, with five skills that chain together (plan a project into epics, plan each epic into stories, check both plans against the code, build the stories, audit the result) and standalone Core Web Vitals review, accessibility audit and UX audit; and `usage-meter`, a mod that shows your usage limits above the prompt.
+Claude Code plugin marketplace. Two plugins: `dev-workflow`, with five skills that chain together (plan a project into epics, plan each epic into stories, check both plans against the code, build the stories, audit the result), two for sizing tickets and planning a sprint, and standalone Core Web Vitals review, accessibility audit and UX audit; and `usage-meter`, a mod that shows your usage limits above the prompt.
 
 ## Install
 
@@ -31,6 +31,22 @@ Engineering-manager review of a project or epic plan against the real code. Find
 
 ```
 /plan-review the epic plan above
+```
+
+### `/ticket-sizing [tickets]`
+Suggests a story point size for each ticket, epic or pasted description: why, what would change it, which to split and what's still unanswered. Checks the code for shared-code risk when it's available and says when it sized from descriptions alone. The default scale is XS (1) to XL (8), in `references/sizes.json`; put a `.claude/ticket-sizes.json` in your project to use your own. Points are never turned into hours or used to compare people. Writes to a tracker only after a yes. Also triggers on its own when you ask to size or estimate tickets.
+
+```
+/ticket-sizing PROJ-120 PROJ-134
+```
+
+### `/sprint-planning <board, epic or tickets>`
+Proposes the next sprint from tickets in Jira, ClickUp, Linear or another connected tracker, including work already in the sprint. Sizes tickets with `/ticket-sizing` and checks readiness against your team's workflow. If your team moves tickets out of Discovery during planning, a ticket that's ready apart from its status counts toward capacity only once you confirm it.
+
+Drafts a sprint using the capacity you give or the average points completed in recent sprints. Reviews the draft with `/plan-review`, then refills and rechecks it if work drops out. Shows committed, pending, move-out, stretch and left-out tickets with reasons. Saves only the exact changes you approve. Plans only, writes no code.
+
+```
+/sprint-planning the backlog on our team board, 30 points
 ```
 
 ### `/user-story <story>`

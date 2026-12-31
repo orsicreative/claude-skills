@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0 — 2026-12-31
+- `/ticket-sizing`: suggests story points for tickets, with why, what would change each size, splits for oversized ones and open questions. The scale lives in `references/sizes.json`; a project can replace it with `.claude/ticket-sizes.json`. Never turns points into hours or compares people, and writes to a tracker only after a yes.
+- `/sprint-planning` drafts a sprint from tracker tickets using the capacity given or recent completed points. It checks Discovery tickets against the team's workflow, shows pending points separately and reviews the draft with `/plan-review`. It shares sizing and point-saving rules with `/ticket-sizing` and saves only approved changes.
+
 ## usage-meter 0.2.0 — 2026-12-20
 - `usage-meter` shows Codex's limits on a second row under Claude's: its 5-hour and weekly windows with bars, percent used, reset countdown and the weekly pace. The numbers come from the `rate_limits` Codex records in its own session files, read from the end of the newest file each minute. No Codex install, no row. Details in `plugins/usage-meter/CHANGELOG.md`.
 
