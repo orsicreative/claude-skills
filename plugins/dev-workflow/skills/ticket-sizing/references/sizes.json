@@ -1,0 +1,11 @@
+{
+  "meaning": "Points measure effort, complexity and unknowns together. They aren't hours, and they aren't used to compare people.",
+  "splitAtPoints": 8,
+  "sizes": [
+    { "size": "XS", "points": 1, "means": "Small and well understood" },
+    { "size": "S", "points": 2, "means": "Straightforward, with a few places to check" },
+    { "size": "M", "points": 3, "means": "Several states or brands to test" },
+    { "size": "L", "points": 5, "means": "Shared code or real unknowns" },
+    { "size": "XL", "points": 8, "means": "Large. Try to split it first" }
+  ]
+}
